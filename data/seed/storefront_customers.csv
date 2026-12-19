@@ -1,0 +1,121 @@
+customer_id,full_name,contact_email,cust_tier_cd,home_region,vip_concierge_enabled,lifetime_value_usd
+CUST-000001,Elena Vance,customer0001@auraretail-demo.example,1,North America,true,19738.07
+CUST-000002,Marcus Tanaka,customer0002@auraretail-demo.example,1,Europe,true,4807.76
+CUST-000003,Priya Mensah,customer0003@auraretail-demo.example,1,APAC,true,10883.21
+CUST-000004,Kenji Patel,customer0004@auraretail-demo.example,1,LATAM,true,9624.02
+CUST-000005,Sofia Chen,customer0005@auraretail-demo.example,1,North America,true,22096.25
+CUST-000006,Liam Santos,customer0006@auraretail-demo.example,1,Europe,true,20643.8
+CUST-000007,Amara Nair,customer0007@auraretail-demo.example,1,APAC,true,25879.96
+CUST-000008,Mateo OConnor,customer0008@auraretail-demo.example,1,LATAM,true,6312.61
+CUST-000009,Hannah Weber,customer0009@auraretail-demo.example,1,North America,true,14452.7
+CUST-000010,Arjun Kim,customer0010@auraretail-demo.example,1,Europe,true,4924.07
+CUST-000011,Claire Alvarez,customer0011@auraretail-demo.example,1,APAC,true,9512.9
+CUST-000012,Lucas Lindqvist,customer0012@auraretail-demo.example,1,LATAM,true,16480.13
+CUST-000013,Mei Rossi,customer0013@auraretail-demo.example,1,North America,true,4844.82
+CUST-000014,Daniel Silva,customer0014@auraretail-demo.example,1,Europe,true,9031.75
+CUST-000015,Nadia Moreau,customer0015@auraretail-demo.example,1,APAC,true,19992.19
+CUST-000016,Carlos Brooks,customer0016@auraretail-demo.example,1,LATAM,true,17442.08
+CUST-000017,Elena Vance,customer0017@auraretail-demo.example,1,North America,true,9556.71
+CUST-000018,Marcus Tanaka,customer0018@auraretail-demo.example,1,Europe,true,18519.16
+CUST-000019,Priya Mensah,customer0019@auraretail-demo.example,1,APAC,true,23869.16
+CUST-000020,Kenji Patel,customer0020@auraretail-demo.example,1,LATAM,true,4357.92
+CUST-000021,Sofia Chen,customer0021@auraretail-demo.example,1,North America,true,23781.41
+CUST-000022,Liam Santos,customer0022@auraretail-demo.example,1,Europe,true,21164.79
+CUST-000023,Amara Nair,customer0023@auraretail-demo.example,1,APAC,true,12468.09
+CUST-000024,Mateo OConnor,customer0024@auraretail-demo.example,1,LATAM,true,7978.15
+CUST-000025,Hannah Weber,customer0025@auraretail-demo.example,1,North America,true,27460.28
+CUST-000026,Arjun Kim,customer0026@auraretail-demo.example,1,Europe,true,12379.25
+CUST-000027,Claire Alvarez,customer0027@auraretail-demo.example,1,APAC,true,6453.72
+CUST-000028,Lucas Lindqvist,customer0028@auraretail-demo.example,1,LATAM,true,6550.21
+CUST-000029,Mei Rossi,customer0029@auraretail-demo.example,1,North America,true,24794.11
+CUST-000030,Daniel Silva,customer0030@auraretail-demo.example,1,Europe,true,18870.54
+CUST-000031,Nadia Moreau,customer0031@auraretail-demo.example,1,APAC,true,23813.22
+CUST-000032,Carlos Brooks,customer0032@auraretail-demo.example,1,LATAM,true,21932.48
+CUST-000033,Elena Vance,customer0033@auraretail-demo.example,1,North America,true,17230.34
+CUST-000034,Marcus Tanaka,customer0034@auraretail-demo.example,1,Europe,true,27846.71
+CUST-000035,Priya Mensah,customer0035@auraretail-demo.example,1,APAC,true,13398.39
+CUST-000036,Kenji Patel,customer0036@auraretail-demo.example,1,LATAM,true,17614.59
+CUST-000037,Sofia Chen,customer0037@auraretail-demo.example,1,North America,true,24354.53
+CUST-000038,Liam Santos,customer0038@auraretail-demo.example,1,Europe,true,19230.03
+CUST-000039,Amara Nair,customer0039@auraretail-demo.example,1,APAC,true,25139.48
+CUST-000040,Mateo OConnor,customer0040@auraretail-demo.example,1,LATAM,true,18229.66
+CUST-000041,Hannah Weber,customer0041@auraretail-demo.example,1,North America,true,21321.1
+CUST-000042,Arjun Kim,customer0042@auraretail-demo.example,1,Europe,true,5313.53
+CUST-000043,Claire Alvarez,customer0043@auraretail-demo.example,1,APAC,true,9737.93
+CUST-000044,Lucas Lindqvist,customer0044@auraretail-demo.example,1,LATAM,true,11232.13
+CUST-000045,Mei Rossi,customer0045@auraretail-demo.example,1,North America,true,6138.95
+CUST-000046,Daniel Silva,customer0046@auraretail-demo.example,1,Europe,true,9856.82
+CUST-000047,Nadia Moreau,customer0047@auraretail-demo.example,1,APAC,true,6654.33
+CUST-000048,Carlos Brooks,customer0048@auraretail-demo.example,1,LATAM,true,10954.76
+CUST-000049,Elena Vance,customer0049@auraretail-demo.example,2,North America,false,3043.48
+CUST-000050,Marcus Tanaka,customer0050@auraretail-demo.example,2,Europe,false,2258.01
+CUST-000051,Priya Mensah,customer0051@auraretail-demo.example,2,APAC,false,2273.52
+CUST-000052,Kenji Patel,customer0052@auraretail-demo.example,2,LATAM,false,1807.57
+CUST-000053,Sofia Chen,customer0053@auraretail-demo.example,2,North America,false,1974.24
+CUST-000054,Liam Santos,customer0054@auraretail-demo.example,2,Europe,false,3916.3
+CUST-000055,Amara Nair,customer0055@auraretail-demo.example,2,APAC,false,3079.3
+CUST-000056,Mateo OConnor,customer0056@auraretail-demo.example,2,LATAM,false,2966.48
+CUST-000057,Hannah Weber,customer0057@auraretail-demo.example,2,North America,false,1696.3
+CUST-000058,Arjun Kim,customer0058@auraretail-demo.example,2,Europe,false,3314.47
+CUST-000059,Claire Alvarez,customer0059@auraretail-demo.example,2,APAC,false,1673.87
+CUST-000060,Lucas Lindqvist,customer0060@auraretail-demo.example,2,LATAM,false,2300.42
+CUST-000061,Mei Rossi,customer0061@auraretail-demo.example,2,North America,false,4069.62
+CUST-000062,Daniel Silva,customer0062@auraretail-demo.example,2,Europe,false,3056.0
+CUST-000063,Nadia Moreau,customer0063@auraretail-demo.example,2,APAC,false,2815.15
+CUST-000064,Carlos Brooks,customer0064@auraretail-demo.example,2,LATAM,false,3185.38
+CUST-000065,Elena Vance,customer0065@auraretail-demo.example,2,North America,false,3644.27
+CUST-000066,Marcus Tanaka,customer0066@auraretail-demo.example,2,Europe,false,3450.4
+CUST-000067,Priya Mensah,customer0067@auraretail-demo.example,2,APAC,false,1864.24
+CUST-000068,Kenji Patel,customer0068@auraretail-demo.example,2,LATAM,false,1293.09
+CUST-000069,Sofia Chen,customer0069@auraretail-demo.example,2,North America,false,2114.81
+CUST-000070,Liam Santos,customer0070@auraretail-demo.example,2,Europe,false,1976.45
+CUST-000071,Amara Nair,customer0071@auraretail-demo.example,2,APAC,false,1811.85
+CUST-000072,Mateo OConnor,customer0072@auraretail-demo.example,2,LATAM,false,3934.44
+CUST-000073,Hannah Weber,customer0073@auraretail-demo.example,2,North America,false,3741.47
+CUST-000074,Arjun Kim,customer0074@auraretail-demo.example,2,Europe,false,2112.57
+CUST-000075,Claire Alvarez,customer0075@auraretail-demo.example,2,APAC,false,3100.77
+CUST-000076,Lucas Lindqvist,customer0076@auraretail-demo.example,2,LATAM,false,2347.33
+CUST-000077,Mei Rossi,customer0077@auraretail-demo.example,2,North America,false,3852.19
+CUST-000078,Daniel Silva,customer0078@auraretail-demo.example,2,Europe,false,2530.67
+CUST-000079,Nadia Moreau,customer0079@auraretail-demo.example,2,APAC,false,1968.15
+CUST-000080,Carlos Brooks,customer0080@auraretail-demo.example,2,LATAM,false,1915.22
+CUST-000081,Elena Vance,customer0081@auraretail-demo.example,2,North America,false,2827.97
+CUST-000082,Marcus Tanaka,customer0082@auraretail-demo.example,2,Europe,false,1961.95
+CUST-000083,Priya Mensah,customer0083@auraretail-demo.example,2,APAC,false,2895.3
+CUST-000084,Kenji Patel,customer0084@auraretail-demo.example,2,LATAM,false,3803.69
+CUST-000085,Sofia Chen,customer0085@auraretail-demo.example,2,North America,false,2358.26
+CUST-000086,Liam Santos,customer0086@auraretail-demo.example,2,Europe,false,1836.03
+CUST-000087,Amara Nair,customer0087@auraretail-demo.example,2,APAC,false,4092.86
+CUST-000088,Mateo OConnor,customer0088@auraretail-demo.example,2,LATAM,false,2677.63
+CUST-000089,Hannah Weber,customer0089@auraretail-demo.example,3,North America,false,213.64
+CUST-000090,Arjun Kim,customer0090@auraretail-demo.example,3,Europe,false,168.53
+CUST-000091,Claire Alvarez,customer0091@auraretail-demo.example,3,APAC,false,232.94
+CUST-000092,Lucas Lindqvist,customer0092@auraretail-demo.example,3,LATAM,false,766.27
+CUST-000093,Mei Rossi,customer0093@auraretail-demo.example,3,North America,false,935.84
+CUST-000094,Daniel Silva,customer0094@auraretail-demo.example,3,Europe,false,554.82
+CUST-000095,Nadia Moreau,customer0095@auraretail-demo.example,3,APAC,false,185.43
+CUST-000096,Carlos Brooks,customer0096@auraretail-demo.example,3,LATAM,false,513.07
+CUST-000097,Elena Vance,customer0097@auraretail-demo.example,3,North America,false,1146.01
+CUST-000098,Marcus Tanaka,customer0098@auraretail-demo.example,3,Europe,false,664.99
+CUST-000099,Priya Mensah,customer0099@auraretail-demo.example,3,APAC,false,1120.21
+CUST-000100,Kenji Patel,customer0100@auraretail-demo.example,3,LATAM,false,1006.6
+CUST-000101,Sofia Chen,customer0101@auraretail-demo.example,3,North America,false,131.83
+CUST-000102,Liam Santos,customer0102@auraretail-demo.example,3,Europe,false,862.34
+CUST-000103,Amara Nair,customer0103@auraretail-demo.example,3,APAC,false,822.16
+CUST-000104,Mateo OConnor,customer0104@auraretail-demo.example,3,LATAM,false,673.08
+CUST-000105,Hannah Weber,customer0105@auraretail-demo.example,3,North America,false,394.83
+CUST-000106,Arjun Kim,customer0106@auraretail-demo.example,3,Europe,false,780.19
+CUST-000107,Claire Alvarez,customer0107@auraretail-demo.example,3,APAC,false,234.9
+CUST-000108,Lucas Lindqvist,customer0108@auraretail-demo.example,3,LATAM,false,567.81
+CUST-000109,Mei Rossi,customer0109@auraretail-demo.example,3,North America,false,587.34
+CUST-000110,Daniel Silva,customer0110@auraretail-demo.example,3,Europe,false,1102.43
+CUST-000111,Nadia Moreau,customer0111@auraretail-demo.example,3,APAC,false,1022.13
+CUST-000112,Carlos Brooks,customer0112@auraretail-demo.example,3,LATAM,false,391.29
+CUST-000113,Elena Vance,customer0113@auraretail-demo.example,3,North America,false,635.6
+CUST-000114,Marcus Tanaka,customer0114@auraretail-demo.example,3,Europe,false,304.01
+CUST-000115,Priya Mensah,customer0115@auraretail-demo.example,3,APAC,false,1060.01
+CUST-000116,Kenji Patel,customer0116@auraretail-demo.example,3,LATAM,false,1016.63
+CUST-000117,Sofia Chen,customer0117@auraretail-demo.example,3,North America,false,427.4
+CUST-000118,Liam Santos,customer0118@auraretail-demo.example,3,Europe,false,778.12
+CUST-000119,Amara Nair,customer0119@auraretail-demo.example,3,APAC,false,747.24
+CUST-000120,Mateo OConnor,customer0120@auraretail-demo.example,3,LATAM,false,277.42

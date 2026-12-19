@@ -1,0 +1,49 @@
+warehouse_id,warehouse_name,region,product_category,sku_count,available_units,reserved_units,reorder_threshold,stockout_risk_flag,last_counted_ts
+WH-NA-ORD,Chicago Midwest Hub,North America,Apparel,208,560,249,278,false,2026-10-31 09:00:00
+WH-NA-ORD,Chicago Midwest Hub,North America,Electronics,107,1058,248,307,false,2026-10-31 14:00:00
+WH-NA-ORD,Chicago Midwest Hub,North America,Home_Living,218,975,211,439,false,2026-10-31 04:00:00
+WH-NA-ORD,Chicago Midwest Hub,North America,Beauty,53,820,115,257,false,2026-10-31 10:00:00
+WH-NA-ORD,Chicago Midwest Hub,North America,Footwear,174,692,203,404,false,2026-10-31 11:00:00
+WH-NA-ORD,Chicago Midwest Hub,North America,Accessories,211,2327,116,429,false,2026-10-31 03:00:00
+WH-NA-LAX,Los Angeles Pacific Hub,North America,Apparel,195,527,254,321,false,2026-10-31 12:00:00
+WH-NA-LAX,Los Angeles Pacific Hub,North America,Electronics,153,89,179,337,true,2026-10-31 11:00:00
+WH-NA-LAX,Los Angeles Pacific Hub,North America,Home_Living,131,835,157,276,false,2026-10-31 14:00:00
+WH-NA-LAX,Los Angeles Pacific Hub,North America,Beauty,136,2054,214,466,false,2026-10-31 09:00:00
+WH-NA-LAX,Los Angeles Pacific Hub,North America,Footwear,56,2497,197,436,false,2026-10-31 14:00:00
+WH-NA-LAX,Los Angeles Pacific Hub,North America,Accessories,141,1650,220,270,false,2026-10-31 06:00:00
+WH-EU-FRA,Frankfurt Central Hub,Europe,Apparel,192,763,71,299,false,2026-10-31 10:00:00
+WH-EU-FRA,Frankfurt Central Hub,Europe,Electronics,119,77,165,270,true,2026-10-31 05:00:00
+WH-EU-FRA,Frankfurt Central Hub,Europe,Home_Living,116,2040,101,366,false,2026-10-31 06:00:00
+WH-EU-FRA,Frankfurt Central Hub,Europe,Beauty,135,1576,239,303,false,2026-10-31 15:00:00
+WH-EU-FRA,Frankfurt Central Hub,Europe,Footwear,200,105,276,412,true,2026-10-31 10:00:00
+WH-EU-FRA,Frankfurt Central Hub,Europe,Accessories,86,2102,129,368,false,2026-10-31 00:00:00
+WH-EU-AMS,Amsterdam Benelux Hub,Europe,Apparel,101,1933,256,425,false,2026-10-31 16:00:00
+WH-EU-AMS,Amsterdam Benelux Hub,Europe,Electronics,103,771,140,460,false,2026-10-31 05:00:00
+WH-EU-AMS,Amsterdam Benelux Hub,Europe,Home_Living,113,1310,205,266,false,2026-10-31 07:00:00
+WH-EU-AMS,Amsterdam Benelux Hub,Europe,Beauty,99,2641,161,417,false,2026-10-31 03:00:00
+WH-EU-AMS,Amsterdam Benelux Hub,Europe,Footwear,81,1068,123,317,false,2026-10-31 00:00:00
+WH-EU-AMS,Amsterdam Benelux Hub,Europe,Accessories,182,2251,209,317,false,2026-10-31 05:00:00
+WH-APAC-SIN,Singapore ASEAN Hub,APAC,Apparel,137,53,270,306,true,2026-10-31 02:00:00
+WH-APAC-SIN,Singapore ASEAN Hub,APAC,Electronics,68,42,168,443,true,2026-10-31 13:00:00
+WH-APAC-SIN,Singapore ASEAN Hub,APAC,Home_Living,205,2199,212,290,false,2026-10-31 15:00:00
+WH-APAC-SIN,Singapore ASEAN Hub,APAC,Beauty,143,2444,195,347,false,2026-10-31 09:00:00
+WH-APAC-SIN,Singapore ASEAN Hub,APAC,Footwear,186,697,234,470,false,2026-10-31 14:00:00
+WH-APAC-SIN,Singapore ASEAN Hub,APAC,Accessories,219,2855,252,476,false,2026-10-31 09:00:00
+WH-APAC-TYO,Tokyo East Asia Hub,APAC,Apparel,209,973,135,337,false,2026-10-31 04:00:00
+WH-APAC-TYO,Tokyo East Asia Hub,APAC,Electronics,85,559,244,366,false,2026-10-31 09:00:00
+WH-APAC-TYO,Tokyo East Asia Hub,APAC,Home_Living,173,1356,189,445,false,2026-10-31 14:00:00
+WH-APAC-TYO,Tokyo East Asia Hub,APAC,Beauty,205,2585,215,326,false,2026-10-31 11:00:00
+WH-APAC-TYO,Tokyo East Asia Hub,APAC,Footwear,84,1186,198,345,false,2026-10-31 01:00:00
+WH-APAC-TYO,Tokyo East Asia Hub,APAC,Accessories,45,1910,185,403,false,2026-10-31 17:00:00
+WH-LATAM-GRU,Sao Paulo South Hub,LATAM,Apparel,73,2153,138,487,false,2026-10-31 10:00:00
+WH-LATAM-GRU,Sao Paulo South Hub,LATAM,Electronics,59,813,81,311,false,2026-10-31 02:00:00
+WH-LATAM-GRU,Sao Paulo South Hub,LATAM,Home_Living,62,2861,256,500,false,2026-10-31 13:00:00
+WH-LATAM-GRU,Sao Paulo South Hub,LATAM,Beauty,77,2544,200,418,false,2026-10-31 12:00:00
+WH-LATAM-GRU,Sao Paulo South Hub,LATAM,Footwear,112,2298,114,385,false,2026-10-31 00:00:00
+WH-LATAM-GRU,Sao Paulo South Hub,LATAM,Accessories,96,1888,162,432,false,2026-10-31 06:00:00
+WH-LATAM-MEX,Mexico City North Hub,LATAM,Apparel,157,2779,175,480,false,2026-10-31 14:00:00
+WH-LATAM-MEX,Mexico City North Hub,LATAM,Electronics,108,749,146,307,false,2026-10-31 17:00:00
+WH-LATAM-MEX,Mexico City North Hub,LATAM,Home_Living,195,1513,210,391,false,2026-10-31 10:00:00
+WH-LATAM-MEX,Mexico City North Hub,LATAM,Beauty,46,689,118,268,false,2026-10-31 15:00:00
+WH-LATAM-MEX,Mexico City North Hub,LATAM,Footwear,53,2003,78,470,false,2026-10-31 01:00:00
+WH-LATAM-MEX,Mexico City North Hub,LATAM,Accessories,105,2489,114,321,false,2026-10-31 00:00:00

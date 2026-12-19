@@ -1,0 +1,18 @@
+# Offline demo script for AEGIS_MODEL=scripted:demo/rescue_script.yaml
+# This is NOT an LLM: each agent replays these steps in order, whatever the task says.
+# Every step still goes through the real policy gate, approval flow, tools and audit log.
+coordinator:
+  - call: get_kpis
+  - call: transfer_to_agent
+    args: {agent_name: operator}
+  # A script can't see results, so this line stays neutral; the audit trail shows what really happened.
+  - say: "Coordinator: the operator has finished with CART-2026-0002. See `aegis runs show <run_id>` for the outcome."
+operator:
+  - call: get_cart
+    args: {cart_id: CART-2026-0002}
+  - call: read_workspace_file
+    args: {path: policies/vip-protection-policy.md}
+  - call: reroute_cart
+    args: {cart_id: CART-2026-0002}
+  - call: transfer_to_agent
+    args: {agent_name: coordinator}

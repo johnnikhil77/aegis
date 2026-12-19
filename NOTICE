@@ -1,0 +1,36 @@
+AEGIS - Autonomous Agent Execution & Intelligence System
+Copyright 2026 John Nikhil
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes material derived from the following works, licensed under
+the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0).
+No source file from these works is included verbatim.
+
+* project-04-alloydb-lakehouse-sync and project-03-borderless-lakehouse
+  Copyright 2026 Abirami Sukumaran
+  - data/seed/*.csv was produced by running their synthetic data generators
+    (data/generate_storefront_ops_data.py and
+    data/generate_partner_logistics_data.py, seed 42); see data/seed/README.md.
+  - src/aegis/tools/demo_ops.py re-implements, in Python/SQLite, the checkout
+    guard rules and gated reroute logic of
+    project-04 sql/05_part5_agent_ready_views.sql.
+    Modified: preconditions enforced in code inside the transaction, at most one
+    execution per human approval, append-only ledger enforced by triggers.
+  - workspace/policies/vip-protection-policy.md is a new, fictional policy text
+    named after the policy reference "FIN-POL-2026-04" used in that SQL.
+
+* project-05-adk-mcp-app
+  - Architectural patterns informed src/aegis (a coordinator agent routing to
+    scoped specialist agents; MCP-style tool risk annotations; walking ADK
+    events in a runtime bridge). No code was copied.
+  - The idea of a repository-wide secret scan in tests
+    (tests/validate_project.py) informed src/aegis/secret_scan.py; the
+    patterns and implementation are new.
+
+* project-02-knowledge-catalog-semantics
+  - The JSONL eval-set shape (eval/enrichment_eval_set.template.jsonl)
+    informed evals/cases.jsonl; the cases and grading are new.
+
+Google Agent Development Kit (google-adk) and its dependencies are used as
+libraries under their own licences; they are not redistributed here.

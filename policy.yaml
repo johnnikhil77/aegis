@@ -1,0 +1,43 @@
+# AEGIS tool policy. Validated at startup (aegis.policy.load_policy).
+# Default-deny: a tool not listed under `tools:`, or not listed for the calling
+# agent, cannot run. Policy may raise a tool's tier, never lower it.
+#
+# Tiers (MCP-style hints):
+#   READ      -> no side effects
+#   WRITE     -> reversible side effects, audited
+#   SENSITIVE -> human approval required (args-hash bound), audited, idempotent
+version: 1
+
+limits:
+  max_concurrent_runs: 3
+  run_timeout_seconds: 300
+  max_tool_calls_per_run: 25
+  approval_ttl_seconds: 3600
+
+# Added to the built-in forbidden list in aegis/guard.py (bash, shell, exec, ...).
+forbidden_tools:
+  - bash_tool      # google.adk.tools.bash_tool ships with ADK; AEGIS never uses it
+  - code_executor
+
+tools:
+  # demo pack (src/aegis/tools/demo_ops.py)
+  list_at_risk_carts:   { tier: READ }
+  get_cart:             { tier: READ }
+  get_kpis:             { tier: READ }
+  get_intervention_log: { tier: READ }
+  add_note:             { tier: WRITE, max_calls_per_run: 5 }
+  reroute_cart:         { tier: SENSITIVE, max_calls_per_run: 3 }
+  # workspace pack (src/aegis/tools/workspace.py)
+  list_workspace_files: { tier: READ }
+  read_workspace_file:  { tier: READ }
+
+agents:
+  coordinator:
+    max_tier: READ
+    tools: [get_kpis]
+  analyst:
+    max_tier: READ
+    tools: [list_at_risk_carts, get_cart, get_kpis, get_intervention_log,
+            list_workspace_files, read_workspace_file]
+  operator:
+    tools: [get_cart, get_kpis, add_note, reroute_cart, read_workspace_file]

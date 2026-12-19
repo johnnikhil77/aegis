@@ -1,0 +1,40 @@
+[project]
+name = "aegis"
+version = "0.1.0"
+description = "AEGIS - Autonomous Agent Execution & Intelligence System (local-first MVP)"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+dependencies = [
+    # Exact pin: the reference floor (>=1.14.0) drifted to a new major version.
+    "google-adk==2.17.1",
+    "pyyaml>=6.0.2",
+    "python-dotenv>=1.0.1",
+    "pydantic>=2.10",
+    "fastapi>=0.133,<1",
+    "uvicorn>=0.34,<1",
+]
+
+[project.scripts]
+aegis = "aegis.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+]
+
+[build-system]
+requires = ["hatchling>=1.27"]  # PEP 639 license metadata
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aegis"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-ra"
+markers = ["live: calls a real model API; skipped without credentials"]
