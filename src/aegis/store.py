@@ -394,6 +394,10 @@ def _audit_hash(prev_hash: str, seq: int, ts: str, run_id: str | None, actor: st
 class Store:
     """Synchronous SQLite store. Async callers wrap calls in ``asyncio.to_thread``."""
 
+    #: Highest schema version this class can open. Subclasses that understand a newer schema
+    #: (aegis.distributed.store) raise it; v1 refuses anything newer than SCHEMA_VERSION.
+    supported_schema_version: int = SCHEMA_VERSION
+
     def __init__(
         self,
         path: Path | str | None = None,
@@ -465,10 +469,10 @@ class Store:
                 conn.execute(
                     "INSERT INTO schema_meta(key, value) VALUES ('schema_version', ?)", (str(SCHEMA_VERSION),)
                 )
-            elif int(row["value"]) > SCHEMA_VERSION:
+            elif int(row["value"]) > self.supported_schema_version:
                 conn.execute("ROLLBACK")
                 raise StoreError(
-                    f"database schema v{row['value']} is newer than this code (v{SCHEMA_VERSION})"
+                    f"database schema v{row['value']} is newer than this code (v{self.supported_schema_version})"
                 )
             conn.execute("COMMIT")
 
@@ -561,12 +565,22 @@ class Store:
         """Record the ADK resume key (session_id, invocation_id) for a run."""
         with self.write() as conn:
             self._get_run(conn, run_id)
+            self._guard_run_write(conn, run_id, "bind_session")
             conn.execute(
                 "UPDATE runs SET session_id = ?, invocation_id = COALESCE(?, invocation_id), "
                 "updated_at = ? WHERE run_id = ?",
                 (session_id, invocation_id, _iso(self.now()), run_id),
             )
             return self._get_run(conn, run_id)
+
+    def _guard_run_write(self, conn: sqlite3.Connection, run_id: str, operation: str) -> None:
+        """Extension point, called first inside the transaction of each write that only the
+        process executing a run makes (execute_once, create_approval, bind_session).
+
+        v1 has a single runner per data folder (aegis.locking), so there is nothing to check.
+        aegis.distributed.store overrides it to require the caller's lease fence (S10).
+        Raise to abort the transaction.
+        """
 
     @staticmethod
     def _get_run(conn: sqlite3.Connection, run_id: str) -> Run:
@@ -594,6 +608,7 @@ class Store:
         h = args_hash(tool_name, args)
         with self.write() as conn:
             self._get_run(conn, run_id)
+            self._guard_run_write(conn, run_id, "create_approval")
             conn.execute(
                 "INSERT INTO approvals(approval_id, run_id, tool_name, args_json, args_hash, "
                 "function_call_id, confirmation_call_id, status, requested_at, expires_at) "
@@ -731,6 +746,7 @@ class Store:
         """
         call_hash = args_hash(tool_name, args)
         with self.write() as conn:
+            self._guard_run_write(conn, run_id, "execute_once")
             prior = conn.execute(
                 "SELECT * FROM tool_executions WHERE idempotency_key = ?", (idempotency_key,)
             ).fetchone()

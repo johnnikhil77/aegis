@@ -56,6 +56,31 @@ def configure_jsonl_logging(var_dir: Path | str, *, max_bytes: int = 5 * 1024 * 
     return path
 
 
+#: ``AEGIS_LOG_FORMAT=cloud``: every log line, from any library, is one JSON object on stderr, which
+#: Google Cloud Logging reads (https://docs.cloud.google.com/logging/docs/structured-logging).
+CLOUD_FORMAT = "cloud"
+
+
+class CloudFormatter(JsonlFormatter):
+    RENAMED = {"ts": "time", "level": "severity", "msg": "message"}
+
+    def format(self, record: logging.LogRecord) -> str:
+        obj = json.loads(super().format(record))
+        return json.dumps({self.RENAMED.get(k, k): v for k, v in obj.items()}, ensure_ascii=False)
+
+
+def configure_cloud_logging() -> None:
+    """Containers have no lasting disk, so nothing goes to a file. Replaces the root handlers."""
+    handler = logging.StreamHandler()
+    handler.setFormatter(CloudFormatter())
+    root = logging.getLogger()
+    for h in list(root.handlers):
+        root.removeHandler(h)
+    root.addHandler(handler)
+    root.setLevel(logging.WARNING)
+    logging.getLogger("aegis").setLevel(logging.INFO)
+
+
 def close_jsonl_logging() -> None:
     logger = logging.getLogger("aegis")
     for h in list(logger.handlers):

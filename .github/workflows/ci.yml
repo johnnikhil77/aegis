@@ -6,6 +6,9 @@ name: CI
 on:
   push:
     branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -58,3 +61,46 @@ jobs:
           path: var/evals/
           if-no-files-found: ignore
           retention-days: 14
+
+  postgres:
+    # The v2 suite on both databases. The jobs above install without the extra, as most users do.
+    name: v2 tests on PostgreSQL and the Pub/Sub emulator (ubuntu-latest)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: ci-only  # a throwaway server, reachable only from this job
+        ports:
+          - 127.0.0.1:5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 2s --health-timeout 5s --health-retries 30
+    env:
+      AEGIS_SKIP_LIVE: "1"
+      AEGIS_TEST_PG_URL: postgresql://postgres:ci-only@127.0.0.1:5432/postgres
+      AEGIS_TEST_PUBSUB_HOST: 127.0.0.1:8085
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.11.28"
+          enable-cache: true
+
+      - name: Start the Pub/Sub emulator  # a step, because the image needs its own command
+        run: |
+          docker run -d --name pubsub -p 127.0.0.1:8085:8085 \
+            gcr.io/google.com/cloudsdktool/google-cloud-cli:emulators@sha256:ddf9865dc8322104d50cf7b59988ca53c08c0953cee082d0536f35df51a90d38 \
+            gcloud beta emulators pubsub start --project=aegis-test --host-port=0.0.0.0:8085
+          timeout 60 sh -c 'until docker logs pubsub 2>&1 | grep -q "Server started"; do sleep 1; done'
+
+      - name: Install dependencies with the postgres and pubsub extras
+        run: uv sync --locked --extra postgres --extra pubsub
+
+      - name: v2 tests on SQLite and PostgreSQL
+        run: uv run --extra postgres --extra pubsub pytest tests/v2
