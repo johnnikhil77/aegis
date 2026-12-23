@@ -1,0 +1,13 @@
+# Nothing is sent to the build unless it is listed here. In particular never .env, var/ or .git.
+*
+!pyproject.toml
+!uv.lock
+!src
+!policy.yaml
+!LICENSE
+!NOTICE
+!workspace
+!data/seed
+**/__pycache__
+**/*.pyc
+**/.env*

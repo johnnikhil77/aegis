@@ -1,0 +1,9 @@
+# Copy to terraform.tfvars (ignored by git) and fill in. No secrets belong here.
+project_id  = "my-aegis-staging"
+users       = ["user:ana@example.com", "user:boss@example.com"]
+approvers   = ["boss@example.com"]
+alert_email = "ana@example.com"
+
+# Second step, after the image and the secret values exist:
+# deploy_apps = true
+# image       = "us-central1-docker.pkg.dev/my-aegis-staging/aegis/aegis@sha256:..."

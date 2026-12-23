@@ -16,6 +16,7 @@ import os
 import re
 from dataclasses import dataclass
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 ALLOW_MARKER = "aegis: allow-secret-pattern"
 
@@ -36,6 +37,10 @@ PATTERNS: list[tuple[str, re.Pattern[str]]] = [
 
 SECRET_ENV_VARS = ("GOOGLE_API_KEY", "GEMINI_API_KEY", "GOOGLE_APPLICATION_CREDENTIALS_JSON",
                    "OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GITHUB_TOKEN")
+
+#: Database URLs: their password is masked, in the form it has in the URL and decoded.
+SECRET_URL_VARS = ("AEGIS_DATABASE_URL", "AEGIS_DATABASE_READ_URL", "AEGIS_API_DATABASE_URL",
+                   "AEGIS_WORKER_DATABASE_URL", "AEGIS_READONLY_DATABASE_URL")
 
 SKIP_DIRS = {"references", ".venv", "venv", "var", ".git", "__pycache__", ".pytest_cache", ".ruff_cache",
              ".mypy_cache", "node_modules", "dist", "build", ".adk", ".idea", ".vscode"}
@@ -95,6 +100,14 @@ def scan_tree(root: Path | str) -> tuple[list[Finding], int]:
     return findings, scanned
 
 
+def _url_passwords(url: str) -> list[str]:
+    try:
+        password = urlsplit(url).password or ""
+    except ValueError:
+        return []
+    return [p for p in {password, unquote(password)} if len(p) >= 8]
+
+
 def redact(text: str, env: dict[str, str] | None = None) -> str:
     """Mask secret values (known env vars, then pattern matches)."""
     if not text:
@@ -104,6 +117,10 @@ def redact(text: str, env: dict[str, str] | None = None) -> str:
         value = env.get(var)
         if value and len(value) >= 8:
             text = text.replace(value, f"[REDACTED:{var}]")
+    for var in SECRET_URL_VARS:
+        if url := env.get(var):
+            for value in _url_passwords(url):
+                text = text.replace(value, f"[REDACTED:{var}]")
     for kind, pat in PATTERNS:
         text = pat.sub(f"[REDACTED:{kind}]", text)
     return text
